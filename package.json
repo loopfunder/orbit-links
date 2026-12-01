@@ -1,0 +1,16 @@
+{
+  "name": "orbit-links",
+  "private": true,
+  "type": "module",
+  "description": "A community atlas of linked synthetic asteroid observations.",
+  "license": "Apache-2.0 AND CC-BY-4.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test 'test/*.test.mjs' 'tools/desk-check/test/*.test.mjs'",
+    "check": "node tools/desk-check/local.mjs",
+    "registry": "node tools/registry/build-orbits-index.mjs --local",
+    "serve": "node tools/preview.mjs"
+  }
+}

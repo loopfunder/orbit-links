@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "catalog": "orbits",
+  "index": "orbits/index.json",
+  "checker": "orbit.mjs",
+  "stage": "orbit",
+  "registry": "build-orbits-index.mjs",
+  "seedIds": [
+    "o001",
+    "o002",
+    "o003"
+  ],
+  "specs": true,
+  "pages": [
+    "index.html",
+    "src",
+    "fields",
+    "thumbs",
+    "orbits",
+    "LICENSE",
+    "LICENSE-ORBITS",
+    "NOTICE"
+  ]
+}

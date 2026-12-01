@@ -1,0 +1,25 @@
+{
+  "id": "o003",
+  "field": "deep-survey-03",
+  "title": "Eccentric Crosser",
+  "epoch_mjd": 61000,
+  "detections": [
+    "d1712",
+    "d2504",
+    "d0060",
+    "d3528",
+    "d2249",
+    "d0532",
+    "d2605",
+    "d1951",
+    "d3406"
+  ],
+  "elements": {
+    "a_au": 1.88,
+    "e": 0.38,
+    "i_deg": 11.47313364,
+    "Omega_deg": 23.77880826,
+    "omega_deg": 35.17333818,
+    "M0_deg": 12.04785357
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "item_id": "o011",
+  "title": "Eastern belt · 137.24°",
+  "brief": "Link the moving source near RA 137.237°, Dec 26.561° in ecliptic-east-02. The eastern strip follows a different line of sight through the main belt. From first to last exposure the trial moves 3.05° east and 1.07° north in RA and Dec. 6 detections across 6 nights and 27 days. All three time bins occupied and at least 1.9° of sky motion. RMS ≤ 0.339″ and each residual ≤ 0.46″. a ≥ 2.4, a ≤ 3.5.",
+  "acceptance": "Fit the starter limits in the base spec. 6 detections across 6 nights and 27 days. All three time bins occupied and at least 1.9° of sky motion. RMS ≤ 0.339″ and each residual ≤ 0.46″. a ≥ 2.4, a ≤ 3.5. Match the 0.35° anchor and distinctness rules in docs/FORMAT.md.",
+  "points": 1,
+  "slot_path": "orbits/o011.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "field": "ecliptic-east-02",
+    "orbit_class": {
+      "min_a": 2.4,
+      "max_a": 3.5
+    },
+    "min_detections": 6,
+    "min_nights": 6,
+    "min_arc_days": 27,
+    "max_single_arcsec": 0.46,
+    "max_rms_arcsec": 0.339,
+    "min_motion_deg": 1.9,
+    "min_track_distance_arcsec": 60,
+    "anchor": {
+      "ra_deg": 137.237,
+      "dec_deg": 26.561
+    },
+    "anchor_radius_deg": 0.35
+  },
+  "detail": {
+    "tier": "starter",
+    "summary": "Link the moving source near RA 137.237°, Dec 26.561° in ecliptic-east-02. The eastern strip follows a different line of sight through the main belt. From first to last exposure the trial moves 3.05° east and 1.07° north in RA and Dec.",
+    "effort": {
+      "minutes": 12,
+      "model": "light",
+      "why": "Start from the coarse trial, associate sparse points and refine the elements."
+    },
+    "needs": [
+      "6 detections across 6 nights and 27 days",
+      "All three time bins occupied and at least 1.9° of sky motion",
+      "RMS ≤ 0.339″ and each residual ≤ 0.46″",
+      "a ≥ 2.4, a ≤ 3.5"
+    ],
+    "preview": "thumbs/slot-o011.svg"
+  }
+}

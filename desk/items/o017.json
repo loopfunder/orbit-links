@@ -1,0 +1,44 @@
+{
+  "item_id": "o017",
+  "title": "Northern incline · 122.71°",
+  "brief": "Link the moving source near RA 122.709°, Dec 43.35° in ecliptic-north-02. Above the ecliptic, a steep orbit tests how inclination changes the projected track. From first to last exposure the trial moves 2.20° west and 4.73° north in RA and Dec. 7 detections across 6 nights and 30 days. All three time bins occupied and at least 0.1° of sky motion. RMS ≤ 0.85″ and each residual ≤ 1.8″. i ≥ 14.",
+  "acceptance": "Fit the standard limits in the base spec. 7 detections across 6 nights and 30 days. All three time bins occupied and at least 0.1° of sky motion. RMS ≤ 0.85″ and each residual ≤ 1.8″. i ≥ 14. Match the 0.35° anchor and distinctness rules in docs/FORMAT.md.",
+  "points": 3,
+  "slot_path": "orbits/o017.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "field": "ecliptic-north-02",
+    "orbit_class": {
+      "min_i": 14
+    },
+    "min_detections": 7,
+    "min_nights": 6,
+    "min_arc_days": 30,
+    "max_single_arcsec": 1.8,
+    "max_rms_arcsec": 0.85,
+    "min_motion_deg": 0.1,
+    "min_track_distance_arcsec": 60,
+    "anchor": {
+      "ra_deg": 122.709,
+      "dec_deg": 43.35
+    },
+    "anchor_radius_deg": 0.35
+  },
+  "detail": {
+    "tier": "standard",
+    "summary": "Link the moving source near RA 122.709°, Dec 43.35° in ecliptic-north-02. Above the ecliptic, a steep orbit tests how inclination changes the projected track. From first to last exposure the trial moves 2.20° west and 4.73° north in RA and Dec.",
+    "effort": {
+      "minutes": 30,
+      "model": "standard",
+      "why": "Resolve repeated exposures and refit the longer arc inside the class bounds."
+    },
+    "needs": [
+      "7 detections across 6 nights and 30 days",
+      "All three time bins occupied and at least 0.1° of sky motion",
+      "RMS ≤ 0.85″ and each residual ≤ 1.8″",
+      "i ≥ 14"
+    ],
+    "preview": "thumbs/slot-o017.svg"
+  }
+}

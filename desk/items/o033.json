@@ -1,0 +1,44 @@
+{
+  "item_id": "o033",
+  "title": "Near-Earth turn · 192.54°",
+  "brief": "Link the moving source near RA 192.541°, Dec 7.482° in neo-gauntlet-06. Rapid changes in perspective make the return after the middle nights decisive for a near-Earth fit. From first to last exposure the trial moves 17.52° east and 8.40° south in RA and Dec. 8 detections across 7 nights and 26 days. All three time bins occupied and at least 0.15° of sky motion. RMS ≤ 0.65″ and each residual ≤ 1.5″. q ≤ 1.3.",
+  "acceptance": "Fit the showcase limits in the base spec. 8 detections across 7 nights and 26 days. All three time bins occupied and at least 0.15° of sky motion. RMS ≤ 0.65″ and each residual ≤ 1.5″. q ≤ 1.3. Match the 0.35° anchor and distinctness rules in docs/FORMAT.md.",
+  "points": 6,
+  "slot_path": "orbits/o033.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "field": "neo-gauntlet-06",
+    "orbit_class": {
+      "max_q": 1.3
+    },
+    "min_detections": 8,
+    "min_nights": 7,
+    "min_arc_days": 26,
+    "max_single_arcsec": 1.5,
+    "max_rms_arcsec": 0.65,
+    "min_motion_deg": 0.15,
+    "min_track_distance_arcsec": 60,
+    "anchor": {
+      "ra_deg": 192.541,
+      "dec_deg": 7.482
+    },
+    "anchor_radius_deg": 0.35
+  },
+  "detail": {
+    "tier": "showcase",
+    "summary": "Link the moving source near RA 192.541°, Dec 7.482° in neo-gauntlet-06. Rapid changes in perspective make the return after the middle nights decisive for a near-Earth fit. From first to last exposure the trial moves 17.52° east and 8.40° south in RA and Dec.",
+    "effort": {
+      "minutes": 55,
+      "model": "heavy",
+      "why": "Inspect competing matches in a crowded field and verify both ends of the curved track."
+    },
+    "needs": [
+      "8 detections across 7 nights and 26 days",
+      "All three time bins occupied and at least 0.15° of sky motion",
+      "RMS ≤ 0.65″ and each residual ≤ 1.5″",
+      "q ≤ 1.3"
+    ],
+    "preview": "thumbs/slot-o033.svg"
+  }
+}

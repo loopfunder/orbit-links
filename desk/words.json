@@ -1,0 +1,11 @@
+{
+    "slug": "orbit-links",
+    "title": "Orbit Links",
+    "summary": "Link faint sky-survey detections across weeks of observing into exact bound Keplerian orbits verified to sub-arcsecond residuals. Every accepted orbit animates in a live starfield blink viewer and solar-system map.",
+    "item_one": "survey slot",
+    "item_many": "survey slots",
+    "built_one": "orbit",
+    "built_many": "orbits",
+    "whole_name": "atlas",
+    "site_label": "Open the blink atlas"
+  }

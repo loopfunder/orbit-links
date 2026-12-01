@@ -1,0 +1,45 @@
+{
+  "item_id": "o008",
+  "title": "Western belt · 93.36°",
+  "brief": "Link the moving source near RA 93.362°, Dec 31.387° in ecliptic-west-01. A measured west-field arc extends the inner-belt comparison sample. From first to last exposure the trial moves 5.01° west and 1.86° north in RA and Dec. 6 detections across 6 nights and 24 days. All three time bins occupied and at least 4.6° of sky motion. RMS ≤ 0.3″ and each residual ≤ 0.45″. a ≥ 2, a ≤ 3.2.",
+  "acceptance": "Fit the starter limits in the base spec. 6 detections across 6 nights and 24 days. All three time bins occupied and at least 4.6° of sky motion. RMS ≤ 0.3″ and each residual ≤ 0.45″. a ≥ 2, a ≤ 3.2. Match the 0.35° anchor and distinctness rules in docs/FORMAT.md.",
+  "points": 1,
+  "slot_path": "orbits/o008.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "field": "ecliptic-west-01",
+    "orbit_class": {
+      "min_a": 2,
+      "max_a": 3.2
+    },
+    "min_detections": 6,
+    "min_nights": 6,
+    "min_arc_days": 24,
+    "max_single_arcsec": 0.45,
+    "max_rms_arcsec": 0.3,
+    "min_motion_deg": 4.6,
+    "min_track_distance_arcsec": 60,
+    "anchor": {
+      "ra_deg": 93.362,
+      "dec_deg": 31.387
+    },
+    "anchor_radius_deg": 0.35
+  },
+  "detail": {
+    "tier": "starter",
+    "summary": "Link the moving source near RA 93.362°, Dec 31.387° in ecliptic-west-01. A measured west-field arc extends the inner-belt comparison sample. From first to last exposure the trial moves 5.01° west and 1.86° north in RA and Dec.",
+    "effort": {
+      "minutes": 12,
+      "model": "light",
+      "why": "Start from the coarse trial, associate sparse points and refine the elements."
+    },
+    "needs": [
+      "6 detections across 6 nights and 24 days",
+      "All three time bins occupied and at least 4.6° of sky motion",
+      "RMS ≤ 0.3″ and each residual ≤ 0.45″",
+      "a ≥ 2, a ≤ 3.2"
+    ],
+    "preview": "thumbs/slot-o008.svg"
+  }
+}

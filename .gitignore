@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+*.log
+# CI scratch space; never committed
+scratch/
+base/
+pr.git/
+_site/
+# The local index is included for direct static hosting. Pages rebuilds credit.
+.env
+.env.*
+# local hidden directories
+/.*/
+!/.github/
+/witnesses/
+/scratch-orbit-*/

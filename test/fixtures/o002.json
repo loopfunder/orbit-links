@@ -1,0 +1,23 @@
+{
+  "id": "o002",
+  "field": "ecliptic-north-02",
+  "title": "Inclined Hilda",
+  "epoch_mjd": 61000,
+  "detections": [
+    "d0229",
+    "d0849",
+    "d0132",
+    "d1039",
+    "d0961",
+    "d0507",
+    "d0874"
+  ],
+  "elements": {
+    "a_au": 3.95,
+    "e": 0.16600338,
+    "i_deg": 14.2,
+    "Omega_deg": 23.603973,
+    "omega_deg": 37.00626805,
+    "M0_deg": 12.38975895
+  }
+}

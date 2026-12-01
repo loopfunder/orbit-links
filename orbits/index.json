@@ -1,0 +1,689 @@
+{
+  "version": 1,
+  "orbits": [
+    {
+      "id": "o001",
+      "field": "ecliptic-west-01",
+      "title": "Inner Belt Arc",
+      "epoch_mjd": 61000,
+      "detections": [
+        "d0080",
+        "d0315",
+        "d0125",
+        "d0152",
+        "d0227",
+        "d0147"
+      ],
+      "elements": {
+        "a_au": 2.34,
+        "e": 0.09,
+        "i_deg": 4.09465041,
+        "Omega_deg": 23.19006455,
+        "omega_deg": 17.38628909,
+        "M0_deg": 12.42364636
+      },
+      "author": "Loopfunder",
+      "stats": {
+        "field": "ecliptic-west-01",
+        "nights": 6,
+        "dets": 6,
+        "arc": 24,
+        "motion": 5.23644524681713,
+        "rms": 0.3400000591483253,
+        "peak": 0.42140062225182556,
+        "a": 2.34,
+        "e": 0.09
+      },
+      "tier": "starter",
+      "preview": "thumbs/o001.svg"
+    },
+    {
+      "id": "o002",
+      "field": "ecliptic-north-02",
+      "title": "Inclined Hilda",
+      "epoch_mjd": 61000,
+      "detections": [
+        "d0229",
+        "d0849",
+        "d0132",
+        "d1039",
+        "d0961",
+        "d0507",
+        "d0874"
+      ],
+      "elements": {
+        "a_au": 3.95,
+        "e": 0.16600338,
+        "i_deg": 14.2,
+        "Omega_deg": 23.603973,
+        "omega_deg": 37.00626805,
+        "M0_deg": 12.38975895
+      },
+      "author": "Loopfunder",
+      "stats": {
+        "field": "ecliptic-north-02",
+        "nights": 6,
+        "dets": 7,
+        "arc": 34,
+        "motion": 5.796695400688374,
+        "rms": 0.4100000232460588,
+        "peak": 0.4656938411074793,
+        "a": 3.95,
+        "e": 0.16600338
+      },
+      "tier": "standard",
+      "preview": "thumbs/o002.svg"
+    },
+    {
+      "id": "o003",
+      "field": "deep-survey-03",
+      "title": "Eccentric Crosser",
+      "epoch_mjd": 61000,
+      "detections": [
+        "d1712",
+        "d2504",
+        "d0060",
+        "d3528",
+        "d2249",
+        "d0532",
+        "d2605",
+        "d1951",
+        "d3406"
+      ],
+      "elements": {
+        "a_au": 1.88,
+        "e": 0.38,
+        "i_deg": 11.47313364,
+        "Omega_deg": 23.77880826,
+        "omega_deg": 35.17333818,
+        "M0_deg": 12.04785357
+      },
+      "author": "Loopfunder",
+      "stats": {
+        "field": "deep-survey-03",
+        "nights": 7,
+        "dets": 9,
+        "arc": 44,
+        "motion": 17.979282955694185,
+        "rms": 0.48000044029389843,
+        "peak": 0.49316240004883805,
+        "a": 1.88,
+        "e": 0.38
+      },
+      "tier": "showcase",
+      "preview": "thumbs/o003.svg"
+    }
+  ],
+  "open": [
+    {
+      "id": "o004",
+      "title": "Western belt · 63.31°",
+      "field": "ecliptic-west-01",
+      "tier": "starter",
+      "summary": "Link the moving source near RA 63.308°, Dec 26.746° in ecliptic-west-01. A measured west-field arc extends the inner-belt comparison sample. From first to last exposure the trial moves 6.46° west and 0.25° south in RA and Dec.",
+      "effort": {
+        "minutes": 12,
+        "model": "light",
+        "why": "Start from the coarse trial, associate sparse points and refine the elements."
+      },
+      "needs": [
+        "6 detections across 6 nights and 24 days",
+        "All three time bins occupied and at least 5.7° of sky motion",
+        "RMS ≤ 0.339″ and each residual ≤ 0.51″",
+        "a ≥ 2, a ≤ 3.2"
+      ],
+      "preview": "thumbs/slot-o004.svg"
+    },
+    {
+      "id": "o005",
+      "title": "Western belt · 69.50°",
+      "field": "ecliptic-west-01",
+      "tier": "starter",
+      "summary": "Link the moving source near RA 69.502°, Dec 27.969° in ecliptic-west-01. A measured west-field arc extends the inner-belt comparison sample. From first to last exposure the trial moves 6.56° west and 0.09° north in RA and Dec.",
+      "effort": {
+        "minutes": 12,
+        "model": "light",
+        "why": "Start from the coarse trial, associate sparse points and refine the elements."
+      },
+      "needs": [
+        "6 detections across 6 nights and 24 days",
+        "All three time bins occupied and at least 5.7° of sky motion",
+        "RMS ≤ 0.339″ and each residual ≤ 0.51″",
+        "a ≥ 2, a ≤ 3.2"
+      ],
+      "preview": "thumbs/slot-o005.svg"
+    },
+    {
+      "id": "o006",
+      "title": "Western belt · 80.64°",
+      "field": "ecliptic-west-01",
+      "tier": "starter",
+      "summary": "Link the moving source near RA 80.644°, Dec 30.125° in ecliptic-west-01. A measured west-field arc extends the inner-belt comparison sample. From first to last exposure the trial moves 6.22° west and 0.92° north in RA and Dec.",
+      "effort": {
+        "minutes": 12,
+        "model": "light",
+        "why": "Start from the coarse trial, associate sparse points and refine the elements."
+      },
+      "needs": [
+        "6 detections across 6 nights and 24 days",
+        "All three time bins occupied and at least 4.6° of sky motion",
+        "RMS ≤ 0.3″ and each residual ≤ 0.45″",
+        "a ≥ 2, a ≤ 3.2"
+      ],
+      "preview": "thumbs/slot-o006.svg"
+    },
+    {
+      "id": "o007",
+      "title": "Western belt · 88.97°",
+      "field": "ecliptic-west-01",
+      "tier": "starter",
+      "summary": "Link the moving source near RA 88.969°, Dec 31.292° in ecliptic-west-01. A measured west-field arc extends the inner-belt comparison sample. From first to last exposure the trial moves 5.56° west and 1.58° north in RA and Dec.",
+      "effort": {
+        "minutes": 12,
+        "model": "light",
+        "why": "Start from the coarse trial, associate sparse points and refine the elements."
+      },
+      "needs": [
+        "6 detections across 6 nights and 24 days",
+        "All three time bins occupied and at least 4.6° of sky motion",
+        "RMS ≤ 0.3″ and each residual ≤ 0.45″",
+        "a ≥ 2, a ≤ 3.2"
+      ],
+      "preview": "thumbs/slot-o007.svg"
+    },
+    {
+      "id": "o008",
+      "title": "Western belt · 93.36°",
+      "field": "ecliptic-west-01",
+      "tier": "starter",
+      "summary": "Link the moving source near RA 93.362°, Dec 31.387° in ecliptic-west-01. A measured west-field arc extends the inner-belt comparison sample. From first to last exposure the trial moves 5.01° west and 1.86° north in RA and Dec.",
+      "effort": {
+        "minutes": 12,
+        "model": "light",
+        "why": "Start from the coarse trial, associate sparse points and refine the elements."
+      },
+      "needs": [
+        "6 detections across 6 nights and 24 days",
+        "All three time bins occupied and at least 4.6° of sky motion",
+        "RMS ≤ 0.3″ and each residual ≤ 0.45″",
+        "a ≥ 2, a ≤ 3.2"
+      ],
+      "preview": "thumbs/slot-o008.svg"
+    },
+    {
+      "id": "o009",
+      "title": "Eastern belt · 127.79°",
+      "field": "ecliptic-east-02",
+      "tier": "starter",
+      "summary": "Link the moving source near RA 127.793°, Dec 27.417° in ecliptic-east-02. The eastern strip follows a different line of sight through the main belt. From first to last exposure the trial moves 1.50° east and 1.38° north in RA and Dec.",
+      "effort": {
+        "minutes": 12,
+        "model": "light",
+        "why": "Start from the coarse trial, associate sparse points and refine the elements."
+      },
+      "needs": [
+        "6 detections across 6 nights and 27 days",
+        "All three time bins occupied and at least 1.9° of sky motion",
+        "RMS ≤ 0.339″ and each residual ≤ 0.46″",
+        "a ≥ 2.4, a ≤ 3.5"
+      ],
+      "preview": "thumbs/slot-o009.svg"
+    },
+    {
+      "id": "o010",
+      "title": "Eastern belt · 134.12°",
+      "field": "ecliptic-east-02",
+      "tier": "starter",
+      "summary": "Link the moving source near RA 134.118°, Dec 26.612° in ecliptic-east-02. The eastern strip follows a different line of sight through the main belt. From first to last exposure the trial moves 2.79° east and 1.09° north in RA and Dec.",
+      "effort": {
+        "minutes": 12,
+        "model": "light",
+        "why": "Start from the coarse trial, associate sparse points and refine the elements."
+      },
+      "needs": [
+        "6 detections across 6 nights and 27 days",
+        "All three time bins occupied and at least 1.9° of sky motion",
+        "RMS ≤ 0.339″ and each residual ≤ 0.46″",
+        "a ≥ 2.4, a ≤ 3.5"
+      ],
+      "preview": "thumbs/slot-o010.svg"
+    },
+    {
+      "id": "o011",
+      "title": "Eastern belt · 137.24°",
+      "field": "ecliptic-east-02",
+      "tier": "starter",
+      "summary": "Link the moving source near RA 137.237°, Dec 26.561° in ecliptic-east-02. The eastern strip follows a different line of sight through the main belt. From first to last exposure the trial moves 3.05° east and 1.07° north in RA and Dec.",
+      "effort": {
+        "minutes": 12,
+        "model": "light",
+        "why": "Start from the coarse trial, associate sparse points and refine the elements."
+      },
+      "needs": [
+        "6 detections across 6 nights and 27 days",
+        "All three time bins occupied and at least 1.9° of sky motion",
+        "RMS ≤ 0.339″ and each residual ≤ 0.46″",
+        "a ≥ 2.4, a ≤ 3.5"
+      ],
+      "preview": "thumbs/slot-o011.svg"
+    },
+    {
+      "id": "o012",
+      "title": "Eastern belt · 145.29°",
+      "field": "ecliptic-east-02",
+      "tier": "starter",
+      "summary": "Link the moving source near RA 145.291°, Dec 25.008° in ecliptic-east-02. The eastern strip follows a different line of sight through the main belt. From first to last exposure the trial moves 4.59° east and 0.56° north in RA and Dec.",
+      "effort": {
+        "minutes": 12,
+        "model": "light",
+        "why": "Start from the coarse trial, associate sparse points and refine the elements."
+      },
+      "needs": [
+        "6 detections across 6 nights and 27 days",
+        "All three time bins occupied and at least 1.9° of sky motion",
+        "RMS ≤ 0.339″ and each residual ≤ 0.46″",
+        "a ≥ 2.4, a ≤ 3.5"
+      ],
+      "preview": "thumbs/slot-o012.svg"
+    },
+    {
+      "id": "o013",
+      "title": "Eastern belt · 147.40°",
+      "field": "ecliptic-east-02",
+      "tier": "starter",
+      "summary": "Link the moving source near RA 147.398°, Dec 24.91° in ecliptic-east-02. The eastern strip follows a different line of sight through the main belt. From first to last exposure the trial moves 4.35° east and 0.59° north in RA and Dec.",
+      "effort": {
+        "minutes": 12,
+        "model": "light",
+        "why": "Start from the coarse trial, associate sparse points and refine the elements."
+      },
+      "needs": [
+        "6 detections across 6 nights and 27 days",
+        "All three time bins occupied and at least 1.9° of sky motion",
+        "RMS ≤ 0.339″ and each residual ≤ 0.46″",
+        "a ≥ 2.4, a ≤ 3.5"
+      ],
+      "preview": "thumbs/slot-o013.svg"
+    },
+    {
+      "id": "o014",
+      "title": "Northern incline · 93.20°",
+      "field": "ecliptic-north-02",
+      "tier": "standard",
+      "summary": "Link the moving source near RA 93.204°, Dec 44.023° in ecliptic-north-02. Above the ecliptic, a steep orbit tests how inclination changes the projected track. From first to last exposure the trial moves 7.99° west and 2.68° north in RA and Dec.",
+      "effort": {
+        "minutes": 30,
+        "model": "standard",
+        "why": "Resolve repeated exposures and refit the longer arc inside the class bounds."
+      },
+      "needs": [
+        "7 detections across 6 nights and 30 days",
+        "All three time bins occupied and at least 0.1° of sky motion",
+        "RMS ≤ 0.85″ and each residual ≤ 1.8″",
+        "i ≥ 14"
+      ],
+      "preview": "thumbs/slot-o014.svg"
+    },
+    {
+      "id": "o015",
+      "title": "Northern incline · 106.54°",
+      "field": "ecliptic-north-02",
+      "tier": "standard",
+      "summary": "Link the moving source near RA 106.542°, Dec 44.35° in ecliptic-north-02. Above the ecliptic, a steep orbit tests how inclination changes the projected track. From first to last exposure the trial moves 5.76° west and 4.20° north in RA and Dec.",
+      "effort": {
+        "minutes": 30,
+        "model": "standard",
+        "why": "Resolve repeated exposures and refit the longer arc inside the class bounds."
+      },
+      "needs": [
+        "7 detections across 6 nights and 30 days",
+        "All three time bins occupied and at least 0.1° of sky motion",
+        "RMS ≤ 0.85″ and each residual ≤ 1.8″",
+        "i ≥ 14"
+      ],
+      "preview": "thumbs/slot-o015.svg"
+    },
+    {
+      "id": "o016",
+      "title": "Northern incline · 112.65°",
+      "field": "ecliptic-north-02",
+      "tier": "standard",
+      "summary": "Link the moving source near RA 112.651°, Dec 44.465° in ecliptic-north-02. Above the ecliptic, a steep orbit tests how inclination changes the projected track. From first to last exposure the trial moves 4.57° west and 4.43° north in RA and Dec.",
+      "effort": {
+        "minutes": 30,
+        "model": "standard",
+        "why": "Resolve repeated exposures and refit the longer arc inside the class bounds."
+      },
+      "needs": [
+        "7 detections across 6 nights and 30 days",
+        "All three time bins occupied and at least 0.1° of sky motion",
+        "RMS ≤ 0.85″ and each residual ≤ 1.8″",
+        "i ≥ 14"
+      ],
+      "preview": "thumbs/slot-o016.svg"
+    },
+    {
+      "id": "o017",
+      "title": "Northern incline · 122.71°",
+      "field": "ecliptic-north-02",
+      "tier": "standard",
+      "summary": "Link the moving source near RA 122.709°, Dec 43.35° in ecliptic-north-02. Above the ecliptic, a steep orbit tests how inclination changes the projected track. From first to last exposure the trial moves 2.20° west and 4.73° north in RA and Dec.",
+      "effort": {
+        "minutes": 30,
+        "model": "standard",
+        "why": "Resolve repeated exposures and refit the longer arc inside the class bounds."
+      },
+      "needs": [
+        "7 detections across 6 nights and 30 days",
+        "All three time bins occupied and at least 0.1° of sky motion",
+        "RMS ≤ 0.85″ and each residual ≤ 1.8″",
+        "i ≥ 14"
+      ],
+      "preview": "thumbs/slot-o017.svg"
+    },
+    {
+      "id": "o018",
+      "title": "Northern incline · 127.84°",
+      "field": "ecliptic-north-02",
+      "tier": "standard",
+      "summary": "Link the moving source near RA 127.839°, Dec 42.994° in ecliptic-north-02. Above the ecliptic, a steep orbit tests how inclination changes the projected track. From first to last exposure the trial moves 1.09° west and 4.77° north in RA and Dec.",
+      "effort": {
+        "minutes": 30,
+        "model": "standard",
+        "why": "Resolve repeated exposures and refit the longer arc inside the class bounds."
+      },
+      "needs": [
+        "7 detections across 6 nights and 30 days",
+        "All three time bins occupied and at least 0.1° of sky motion",
+        "RMS ≤ 0.85″ and each residual ≤ 1.8″",
+        "i ≥ 14"
+      ],
+      "preview": "thumbs/slot-o018.svg"
+    },
+    {
+      "id": "o019",
+      "title": "Trojan distance · 149.55°",
+      "field": "trojan-patch-04",
+      "tier": "standard",
+      "summary": "Link the moving source near RA 149.546°, Dec 22.327° in trojan-patch-04. The long radius makes a short run of observations especially ambiguous in this distant field. From first to last exposure the trial moves 1.66° east and 0.66° north in RA and Dec.",
+      "effort": {
+        "minutes": 30,
+        "model": "standard",
+        "why": "Resolve repeated exposures and refit the longer arc inside the class bounds."
+      },
+      "needs": [
+        "7 detections across 6 nights and 32 days",
+        "All three time bins occupied and at least 0.1° of sky motion",
+        "RMS ≤ 0.8″ and each residual ≤ 1.8″",
+        "a ≥ 4.5, a ≤ 5.5"
+      ],
+      "preview": "thumbs/slot-o019.svg"
+    },
+    {
+      "id": "o020",
+      "title": "Trojan distance · 156.18°",
+      "field": "trojan-patch-04",
+      "tier": "standard",
+      "summary": "Link the moving source near RA 156.176°, Dec 20.505° in trojan-patch-04. The long radius makes a short run of observations especially ambiguous in this distant field. From first to last exposure the trial moves 2.97° east and 0.17° north in RA and Dec.",
+      "effort": {
+        "minutes": 30,
+        "model": "standard",
+        "why": "Resolve repeated exposures and refit the longer arc inside the class bounds."
+      },
+      "needs": [
+        "7 detections across 6 nights and 32 days",
+        "All three time bins occupied and at least 0.1° of sky motion",
+        "RMS ≤ 0.8″ and each residual ≤ 1.8″",
+        "a ≥ 4.5, a ≤ 5.5"
+      ],
+      "preview": "thumbs/slot-o020.svg"
+    },
+    {
+      "id": "o021",
+      "title": "Trojan distance · 159.32°",
+      "field": "trojan-patch-04",
+      "tier": "standard",
+      "summary": "Link the moving source near RA 159.316°, Dec 20.065° in trojan-patch-04. The long radius makes a short run of observations especially ambiguous in this distant field. From first to last exposure the trial moves 3.21° east and 0.09° north in RA and Dec.",
+      "effort": {
+        "minutes": 30,
+        "model": "standard",
+        "why": "Resolve repeated exposures and refit the longer arc inside the class bounds."
+      },
+      "needs": [
+        "7 detections across 6 nights and 32 days",
+        "All three time bins occupied and at least 0.1° of sky motion",
+        "RMS ≤ 0.8″ and each residual ≤ 1.8″",
+        "a ≥ 4.5, a ≤ 5.5"
+      ],
+      "preview": "thumbs/slot-o021.svg"
+    },
+    {
+      "id": "o022",
+      "title": "Trojan distance · 162.29°",
+      "field": "trojan-patch-04",
+      "tier": "standard",
+      "summary": "Link the moving source near RA 162.286°, Dec 19.803° in trojan-patch-04. The long radius makes a short run of observations especially ambiguous in this distant field. From first to last exposure the trial moves 3.26° east and 0.14° north in RA and Dec.",
+      "effort": {
+        "minutes": 30,
+        "model": "standard",
+        "why": "Resolve repeated exposures and refit the longer arc inside the class bounds."
+      },
+      "needs": [
+        "7 detections across 6 nights and 32 days",
+        "All three time bins occupied and at least 0.1° of sky motion",
+        "RMS ≤ 0.8″ and each residual ≤ 1.8″",
+        "a ≥ 4.5, a ≤ 5.5"
+      ],
+      "preview": "thumbs/slot-o022.svg"
+    },
+    {
+      "id": "o023",
+      "title": "Trojan distance · 166.68°",
+      "field": "trojan-patch-04",
+      "tier": "standard",
+      "summary": "Link the moving source near RA 166.68°, Dec 18.903° in trojan-patch-04. The long radius makes a short run of observations especially ambiguous in this distant field. From first to last exposure the trial moves 3.87° east and 0.10° south in RA and Dec.",
+      "effort": {
+        "minutes": 30,
+        "model": "standard",
+        "why": "Resolve repeated exposures and refit the longer arc inside the class bounds."
+      },
+      "needs": [
+        "7 detections across 6 nights and 32 days",
+        "All three time bins occupied and at least 0.1° of sky motion",
+        "RMS ≤ 0.8″ and each residual ≤ 1.8″",
+        "a ≥ 4.5, a ≤ 5.5"
+      ],
+      "preview": "thumbs/slot-o023.svg"
+    },
+    {
+      "id": "o024",
+      "title": "Lunar gap · 134.69°",
+      "field": "deep-survey-03",
+      "tier": "showcase",
+      "summary": "Link the moving source near RA 134.689°, Dec 36.013° in deep-survey-03. Following the same source across the lunar gap ties the two halves of this eccentric arc together. From first to last exposure the trial moves 7.26° east and 6.92° north in RA and Dec.",
+      "effort": {
+        "minutes": 55,
+        "model": "heavy",
+        "why": "Inspect competing matches in a crowded field and verify both ends of the curved track."
+      },
+      "needs": [
+        "8 detections across 7 nights and 38 days",
+        "All three time bins occupied and at least 0.15° of sky motion",
+        "RMS ≤ 0.7″ and each residual ≤ 1.5″",
+        "e ≥ 0.25"
+      ],
+      "preview": "thumbs/slot-o024.svg"
+    },
+    {
+      "id": "o025",
+      "title": "Lunar gap · 144.55°",
+      "field": "deep-survey-03",
+      "tier": "showcase",
+      "summary": "Link the moving source near RA 144.546°, Dec 33.004° in deep-survey-03. Following the same source across the lunar gap ties the two halves of this eccentric arc together. From first to last exposure the trial moves 11.77° east and 4.57° north in RA and Dec.",
+      "effort": {
+        "minutes": 55,
+        "model": "heavy",
+        "why": "Inspect competing matches in a crowded field and verify both ends of the curved track."
+      },
+      "needs": [
+        "8 detections across 7 nights and 38 days",
+        "All three time bins occupied and at least 0.15° of sky motion",
+        "RMS ≤ 0.7″ and each residual ≤ 1.5″",
+        "e ≥ 0.25"
+      ],
+      "preview": "thumbs/slot-o025.svg"
+    },
+    {
+      "id": "o026",
+      "title": "Lunar gap · 150.35°",
+      "field": "deep-survey-03",
+      "tier": "showcase",
+      "summary": "Link the moving source near RA 150.352°, Dec 30.49° in deep-survey-03. Following the same source across the lunar gap ties the two halves of this eccentric arc together. From first to last exposure the trial moves 12.93° east and 3.18° north in RA and Dec.",
+      "effort": {
+        "minutes": 55,
+        "model": "heavy",
+        "why": "Inspect competing matches in a crowded field and verify both ends of the curved track."
+      },
+      "needs": [
+        "8 detections across 7 nights and 38 days",
+        "All three time bins occupied and at least 0.15° of sky motion",
+        "RMS ≤ 0.7″ and each residual ≤ 1.5″",
+        "e ≥ 0.25"
+      ],
+      "preview": "thumbs/slot-o026.svg"
+    },
+    {
+      "id": "o027",
+      "title": "Lunar gap · 152.10°",
+      "field": "deep-survey-03",
+      "tier": "showcase",
+      "summary": "Link the moving source near RA 152.098°, Dec 30.426° in deep-survey-03. Following the same source across the lunar gap ties the two halves of this eccentric arc together. From first to last exposure the trial moves 11.90° east and 3.55° north in RA and Dec.",
+      "effort": {
+        "minutes": 55,
+        "model": "heavy",
+        "why": "Inspect competing matches in a crowded field and verify both ends of the curved track."
+      },
+      "needs": [
+        "8 detections across 7 nights and 38 days",
+        "All three time bins occupied and at least 0.15° of sky motion",
+        "RMS ≤ 0.7″ and each residual ≤ 1.5″",
+        "e ≥ 0.25"
+      ],
+      "preview": "thumbs/slot-o027.svg"
+    },
+    {
+      "id": "o028",
+      "title": "Lunar gap · 155.47°",
+      "field": "deep-survey-03",
+      "tier": "showcase",
+      "summary": "Link the moving source near RA 155.469°, Dec 29.393° in deep-survey-03. Following the same source across the lunar gap ties the two halves of this eccentric arc together. From first to last exposure the trial moves 11.68° east and 3.15° north in RA and Dec.",
+      "effort": {
+        "minutes": 55,
+        "model": "heavy",
+        "why": "Inspect competing matches in a crowded field and verify both ends of the curved track."
+      },
+      "needs": [
+        "8 detections across 7 nights and 38 days",
+        "All three time bins occupied and at least 0.15° of sky motion",
+        "RMS ≤ 0.7″ and each residual ≤ 1.5″",
+        "e ≥ 0.25"
+      ],
+      "preview": "thumbs/slot-o028.svg"
+    },
+    {
+      "id": "o029",
+      "title": "Near-Earth turn · 185.00°",
+      "field": "neo-gauntlet-06",
+      "tier": "showcase",
+      "summary": "Link the moving source near RA 184.997°, Dec 10.373° in neo-gauntlet-06. Rapid changes in perspective make the return after the middle nights decisive for a near-Earth fit. From first to last exposure the trial moves 22.04° east and 11.55° south in RA and Dec.",
+      "effort": {
+        "minutes": 55,
+        "model": "heavy",
+        "why": "Inspect competing matches in a crowded field and verify both ends of the curved track."
+      },
+      "needs": [
+        "8 detections across 7 nights and 26 days",
+        "All three time bins occupied and at least 0.15° of sky motion",
+        "RMS ≤ 0.65″ and each residual ≤ 1.5″",
+        "q ≤ 1.3"
+      ],
+      "preview": "thumbs/slot-o029.svg"
+    },
+    {
+      "id": "o030",
+      "title": "Near-Earth turn · 185.10°",
+      "field": "neo-gauntlet-06",
+      "tier": "showcase",
+      "summary": "Link the moving source near RA 185.1°, Dec 10.876° in neo-gauntlet-06. Rapid changes in perspective make the return after the middle nights decisive for a near-Earth fit. From first to last exposure the trial moves 21.09° east and 10.67° south in RA and Dec.",
+      "effort": {
+        "minutes": 55,
+        "model": "heavy",
+        "why": "Inspect competing matches in a crowded field and verify both ends of the curved track."
+      },
+      "needs": [
+        "8 detections across 7 nights and 26 days",
+        "All three time bins occupied and at least 0.15° of sky motion",
+        "RMS ≤ 0.65″ and each residual ≤ 1.5″",
+        "q ≤ 1.3"
+      ],
+      "preview": "thumbs/slot-o030.svg"
+    },
+    {
+      "id": "o031",
+      "title": "Near-Earth turn · 187.00°",
+      "field": "neo-gauntlet-06",
+      "tier": "showcase",
+      "summary": "Link the moving source near RA 187.001°, Dec 9.943° in neo-gauntlet-06. Rapid changes in perspective make the return after the middle nights decisive for a near-Earth fit. From first to last exposure the trial moves 20.06° east and 9.93° south in RA and Dec.",
+      "effort": {
+        "minutes": 55,
+        "model": "heavy",
+        "why": "Inspect competing matches in a crowded field and verify both ends of the curved track."
+      },
+      "needs": [
+        "8 detections across 7 nights and 26 days",
+        "All three time bins occupied and at least 0.15° of sky motion",
+        "RMS ≤ 0.65″ and each residual ≤ 1.5″",
+        "q ≤ 1.3"
+      ],
+      "preview": "thumbs/slot-o031.svg"
+    },
+    {
+      "id": "o032",
+      "title": "Near-Earth turn · 189.66°",
+      "field": "neo-gauntlet-06",
+      "tier": "showcase",
+      "summary": "Link the moving source near RA 189.66°, Dec 8.581° in neo-gauntlet-06. Rapid changes in perspective make the return after the middle nights decisive for a near-Earth fit. From first to last exposure the trial moves 18.74° east and 9.10° south in RA and Dec.",
+      "effort": {
+        "minutes": 55,
+        "model": "heavy",
+        "why": "Inspect competing matches in a crowded field and verify both ends of the curved track."
+      },
+      "needs": [
+        "8 detections across 7 nights and 26 days",
+        "All three time bins occupied and at least 0.15° of sky motion",
+        "RMS ≤ 0.65″ and each residual ≤ 1.5″",
+        "q ≤ 1.3"
+      ],
+      "preview": "thumbs/slot-o032.svg"
+    },
+    {
+      "id": "o033",
+      "title": "Near-Earth turn · 192.54°",
+      "field": "neo-gauntlet-06",
+      "tier": "showcase",
+      "summary": "Link the moving source near RA 192.541°, Dec 7.482° in neo-gauntlet-06. Rapid changes in perspective make the return after the middle nights decisive for a near-Earth fit. From first to last exposure the trial moves 17.52° east and 8.40° south in RA and Dec.",
+      "effort": {
+        "minutes": 55,
+        "model": "heavy",
+        "why": "Inspect competing matches in a crowded field and verify both ends of the curved track."
+      },
+      "needs": [
+        "8 detections across 7 nights and 26 days",
+        "All three time bins occupied and at least 0.15° of sky motion",
+        "RMS ≤ 0.65″ and each residual ≤ 1.5″",
+        "q ≤ 1.3"
+      ],
+      "preview": "thumbs/slot-o033.svg"
+    }
+  ]
+}

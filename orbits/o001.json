@@ -1,0 +1,22 @@
+{
+  "id": "o001",
+  "field": "ecliptic-west-01",
+  "title": "Inner Belt Arc",
+  "epoch_mjd": 61000,
+  "detections": [
+    "d0080",
+    "d0315",
+    "d0125",
+    "d0152",
+    "d0227",
+    "d0147"
+  ],
+  "elements": {
+    "a_au": 2.34,
+    "e": 0.09,
+    "i_deg": 4.09465041,
+    "Omega_deg": 23.19006455,
+    "omega_deg": 17.38628909,
+    "M0_deg": 12.42364636
+  }
+}

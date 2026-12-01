@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b1019" />
+    <meta
+      name="description"
+      content="Explore a community atlas of asteroid orbits linked from synthetic sky-survey detections. Inspect each observation, blink through the nights, or fit a survey slot."
+    />
+    <title>Orbit Links • The orbital atlas</title>
+    <link rel="icon" href="./src/mark.svg" />
+    <link rel="stylesheet" href="./src/desk-kit.css" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#atlas"
+          ><img width="34" height="34" src="./src/mark.svg" alt="" />Orbit Links</a
+        >
+        <nav aria-label="Main navigation">
+          <a href="#atlas">Atlas</a><a href="#catalogue">Catalogue</a><a href="#open-slots">Open slots</a>
+        </nav>
+        <a class="desklink" href="https://loopfunder.com/help-build/orbit-links"
+          >Contribute <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div id="landing">
+        <section class="hero" id="atlas">
+          <div class="wrap hero-grid">
+            <div class="intro">
+              <p class="eyebrow"><i></i> Community orbital survey</p>
+              <h1>The orbit<br /><em>atlas.</em></h1>
+              <p class="lede">
+                Follow faint points of light across synthetic survey nights. Explore the asteroid orbits they trace
+                through our solar system.
+              </p>
+              <a href="#catalogue" class="primary"
+                >Explore the catalogue <span aria-hidden="true">↓</span></a
+              >
+            </div>
+            <figure class="map-box">
+              <figcaption>
+                <span class="tag"><b class="live"></b> Solar system</span
+                ><span class="mono">ECLIPTIC PLAN VIEW</span>
+              </figcaption>
+              <canvas
+                id="orbit-map"
+                role="img"
+                aria-label="Overhead heliocentric map of every linked orbit. Use the orbit links below the chart to inspect a track."
+              ></canvas>
+              <div class="map-transport">
+                <span id="map-date" class="mono"></span
+                ><button id="map-play" aria-pressed="false">Play orbit motion</button>
+              </div>
+              <div class="map-key" id="map-key"></div>
+            </figure>
+          </div>
+        </section>
+        <div class="survey-line">
+          <div class="wrap metrics" id="counts" aria-live="polite">Loading survey inventory…</div>
+        </div>
+        <section id="catalogue" class="wrap section">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow"><i></i> Observation archive</p>
+              <h2>Linked orbits</h2>
+            </div>
+            <span class="mono" id="catalogue-count"></span>
+          </div>
+          <div id="cards" class="cards"></div>
+        </section>
+        <section id="open-slots" class="slots">
+          <div class="wrap section">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow"><i></i> Contribute an orbit</p>
+                <h2>Open survey slots</h2>
+              </div>
+              <label class="filter"
+                >Tier
+                <select id="tier">
+                  <option value="">All tiers</option>
+                  <option>starter</option>
+                  <option>standard</option>
+                  <option>showcase</option>
+                </select></label
+              >
+            </div>
+            <div id="slot-list"></div>
+            <button id="more" class="secondary">Show more slots</button>
+          </div>
+        </section>
+      </div>
+      <section id="detail" class="wrap section" hidden>
+        <a class="back" href="#catalogue">← All linked orbits</a>
+        <div class="detail-heading">
+          <div>
+            <p id="detail-tag" class="eyebrow"></p>
+            <h1 id="piece-title" tabindex="-1"></h1>
+            <p id="piece-sub"></p>
+          </div>
+          <a id="download" class="secondary" download>Orbit JSON ↓</a>
+        </div>
+        <div class="detail-grid">
+          <div class="instrument">
+            <div class="instrument-head">
+              <span class="tag"><b class="live"></b> Blink plate</span
+              ><span id="night-index" class="mono"></span>
+            </div>
+            <canvas
+              id="blink-plate"
+              role="img"
+              aria-label="Sky plate from the current observing night with observed detections and a predicted path"
+            ></canvas>
+            <div class="controls">
+              <button id="prev" aria-label="Previous observing night">←</button
+              ><button id="play" aria-pressed="false">Play nights</button
+              ><button id="next" aria-label="Next observing night">→</button
+              ><span id="night-date" class="mono"></span>
+            </div>
+            <div class="night-strip" id="night-strip" aria-label="Select observing night"></div>
+          </div>
+          <div class="readings">
+            <p class="eyebrow"><i></i> Orbit solution</p>
+            <h2>Fit measurements</h2>
+            <p id="notable"></p>
+            <dl id="fit-stats" class="stat-list"></dl>
+          </div>
+        </div>
+        <div class="detail-grid bottom-grid">
+          <section>
+            <p class="eyebrow"><i></i> Astrometry</p>
+            <h2>Observation log</h2>
+            <p id="log-summary"></p>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Detection</th>
+                    <th>MJD</th>
+                    <th>Mag</th>
+                    <th>Residual</th>
+                  </tr>
+                </thead>
+                <tbody id="log"></tbody>
+              </table>
+            </div>
+          </section>
+          <section>
+            <p class="eyebrow"><i></i> J2000 ecliptic</p>
+            <h2>Orbital elements</h2>
+            <dl id="elements" class="stat-list"></dl>
+            <a id="field-file">Download field catalogue ↓</a>
+          </section>
+        </div>
+        <nav id="detail-nav" aria-label="Other linked orbits"></nav>
+      </section>
+      <p id="error" class="wrap" role="alert" hidden></p>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div>
+          <a href="#atlas" class="brand"
+            ><img alt="" src="./src/mark.svg" width="26" height="26" />Orbit Links</a
+          ><a class="foot-cta" href="https://loopfunder.com/help-build/orbit-links"
+            >Add a piece with your own agent ↗</a
+          >
+        </div>
+        <p>
+          Wave-1 fields are reproducible synthetic sky-survey benchmarks modeled on real observing cadences;
+          if archival telescope detections are added later, an accepted linkage is a mathematical candidate
+          orbit, not an IAU-confirmed asteroid discovery.
+        </p>
+      </div>
+    </footer>
+    <noscript
+      >This atlas needs JavaScript to draw the observations. The accepted data is available in
+      <a href="./orbits/index.json">the orbit catalogue</a>.</noscript
+    >
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "item_id": "o025",
+  "title": "Lunar gap · 144.55°",
+  "brief": "Link the moving source near RA 144.546°, Dec 33.004° in deep-survey-03. Following the same source across the lunar gap ties the two halves of this eccentric arc together. From first to last exposure the trial moves 11.77° east and 4.57° north in RA and Dec. 8 detections across 7 nights and 38 days. All three time bins occupied and at least 0.15° of sky motion. RMS ≤ 0.7″ and each residual ≤ 1.5″. e ≥ 0.25.",
+  "acceptance": "Fit the showcase limits in the base spec. 8 detections across 7 nights and 38 days. All three time bins occupied and at least 0.15° of sky motion. RMS ≤ 0.7″ and each residual ≤ 1.5″. e ≥ 0.25. Match the 0.35° anchor and distinctness rules in docs/FORMAT.md.",
+  "points": 6,
+  "slot_path": "orbits/o025.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "field": "deep-survey-03",
+    "orbit_class": {
+      "min_e": 0.25
+    },
+    "min_detections": 8,
+    "min_nights": 7,
+    "min_arc_days": 38,
+    "max_single_arcsec": 1.5,
+    "max_rms_arcsec": 0.7,
+    "min_motion_deg": 0.15,
+    "min_track_distance_arcsec": 60,
+    "anchor": {
+      "ra_deg": 144.546,
+      "dec_deg": 33.004
+    },
+    "anchor_radius_deg": 0.35
+  },
+  "detail": {
+    "tier": "showcase",
+    "summary": "Link the moving source near RA 144.546°, Dec 33.004° in deep-survey-03. Following the same source across the lunar gap ties the two halves of this eccentric arc together. From first to last exposure the trial moves 11.77° east and 4.57° north in RA and Dec.",
+    "effort": {
+      "minutes": 55,
+      "model": "heavy",
+      "why": "Inspect competing matches in a crowded field and verify both ends of the curved track."
+    },
+    "needs": [
+      "8 detections across 7 nights and 38 days",
+      "All three time bins occupied and at least 0.15° of sky motion",
+      "RMS ≤ 0.7″ and each residual ≤ 1.5″",
+      "e ≥ 0.25"
+    ],
+    "preview": "thumbs/slot-o025.svg"
+  }
+}

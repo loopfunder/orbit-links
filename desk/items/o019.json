@@ -1,0 +1,45 @@
+{
+  "item_id": "o019",
+  "title": "Trojan distance · 149.55°",
+  "brief": "Link the moving source near RA 149.546°, Dec 22.327° in trojan-patch-04. The long radius makes a short run of observations especially ambiguous in this distant field. From first to last exposure the trial moves 1.66° east and 0.66° north in RA and Dec. 7 detections across 6 nights and 32 days. All three time bins occupied and at least 0.1° of sky motion. RMS ≤ 0.8″ and each residual ≤ 1.8″. a ≥ 4.5, a ≤ 5.5.",
+  "acceptance": "Fit the standard limits in the base spec. 7 detections across 6 nights and 32 days. All three time bins occupied and at least 0.1° of sky motion. RMS ≤ 0.8″ and each residual ≤ 1.8″. a ≥ 4.5, a ≤ 5.5. Match the 0.35° anchor and distinctness rules in docs/FORMAT.md.",
+  "points": 3,
+  "slot_path": "orbits/o019.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "field": "trojan-patch-04",
+    "orbit_class": {
+      "min_a": 4.5,
+      "max_a": 5.5
+    },
+    "min_detections": 7,
+    "min_nights": 6,
+    "min_arc_days": 32,
+    "max_single_arcsec": 1.8,
+    "max_rms_arcsec": 0.8,
+    "min_motion_deg": 0.1,
+    "min_track_distance_arcsec": 60,
+    "anchor": {
+      "ra_deg": 149.546,
+      "dec_deg": 22.327
+    },
+    "anchor_radius_deg": 0.35
+  },
+  "detail": {
+    "tier": "standard",
+    "summary": "Link the moving source near RA 149.546°, Dec 22.327° in trojan-patch-04. The long radius makes a short run of observations especially ambiguous in this distant field. From first to last exposure the trial moves 1.66° east and 0.66° north in RA and Dec.",
+    "effort": {
+      "minutes": 30,
+      "model": "standard",
+      "why": "Resolve repeated exposures and refit the longer arc inside the class bounds."
+    },
+    "needs": [
+      "7 detections across 6 nights and 32 days",
+      "All three time bins occupied and at least 0.1° of sky motion",
+      "RMS ≤ 0.8″ and each residual ≤ 1.8″",
+      "a ≥ 4.5, a ≤ 5.5"
+    ],
+    "preview": "thumbs/slot-o019.svg"
+  }
+}
