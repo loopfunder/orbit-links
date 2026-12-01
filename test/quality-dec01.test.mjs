@@ -156,6 +156,10 @@ test('preview labels measure at least 10 CSS pixels when displayed at 160 pixels
 });
 
 test('the documented limits match every base item and the format guide reports the verified showcase cadence', () => {
+  const guide = read('docs/FORMAT.md');
+  const cadence = guide.match(/Showcase assignments require at least (\d+) detections on (\d+) distinct nights/i);
+  assert.ok(cadence, 'The format guide must state the current Showcase detection and night minimums');
+  const showcaseMinimums = cadence.slice(1).map(Number);
   const rows = read('docs/QUALITY.md').split('\n').filter((line) => /^\| (Starter|Standard|Showcase)/.test(line));
   for (const n of [1, ...Array.from({ length: 30 }, (_, i) => i + 4)]) {
     const id = 'o' + String(n).padStart(3, '0');
@@ -170,11 +174,12 @@ test('the documented limits match every base item and the format guide reports t
     assert.equal(row[0].toLowerCase(), item.detail.tier + ' · ' + item.points);
     assert.equal(row[1], s.field);
     assert.equal(row[3], s.min_detections + ' / ' + s.min_nights);
+    if (item.detail.tier === 'showcase') {
+      assert.deepEqual(showcaseMinimums, [s.min_detections, s.min_nights], id);
+    }
     assert.equal(Number(row[4]), s.min_arc_days);
     assert.equal(Number(row[5]), s.min_motion_deg);
     assert.deepEqual(row[6].split(' / ').map(Number), [s.max_rms_arcsec, s.max_single_arcsec]);
   }
-  const brief = read('docs/FORMAT.md');
-  assert.match(brief, /nine detections on seven nights/i);
-  assert.doesNotMatch(brief, /guarantees every slot discovers|< 1 second on GitHub runner|Warm-up \(10 pts\)/);
+  assert.doesNotMatch(guide, /guarantees every slot discovers|< 1 second on GitHub runner|Warm-up \(10 pts\)/);
 });

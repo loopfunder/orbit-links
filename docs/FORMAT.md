@@ -86,7 +86,7 @@ Success begins with `ACCEPTED: o004` and lists the field, nights, detections, RM
 
 ## Published calibration
 
-The following orbit is already in the public collection. Showcase assignments require nine detections on seven nights. The assigned item lists its arc length and residual limits.
+The following orbit is already in the public collection. Current Showcase assignments require at least 8 detections on 7 distinct nights. The assigned item lists its arc length and residual limits.
 
 ```json
 {
