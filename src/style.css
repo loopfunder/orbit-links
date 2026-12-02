@@ -340,8 +340,9 @@ canvas {
 }
 .card img {
   width: 100%;
-  height: clamp(120px, 11.5vw, 171px);
-  object-fit: cover;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
   border-bottom: 1px solid var(--line);
 }
 .card-body {
@@ -720,11 +721,6 @@ tr.current {
   .cards {
     grid-template-columns: 1fr;
     gap: 14px;
-  }
-  .card img {
-    height: auto;
-    aspect-ratio: 2.45;
-    object-fit: cover;
   }
   .card-body {
     padding: 14px 16px;

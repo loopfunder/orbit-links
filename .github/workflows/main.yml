@@ -37,6 +37,9 @@ jobs:
           set -euo pipefail
           mkdir _site
           cp -R index.html src orbits fields thumbs LICENSE LICENSE-ORBITS NOTICE _site/
+          mkdir _site/shots
+          mv _site/src/world.jpg _site/shots/world.jpg
+          mv _site/src/world-mobile.jpg _site/shots/world-mobile.jpg
 
       - uses: actions/upload-pages-artifact@v3
         if: ${{ !github.event.repository.private }}

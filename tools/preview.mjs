@@ -11,10 +11,13 @@ const mime = {
   '.css': 'text/css',
   '.js': 'text/javascript',
   '.svg': 'image/svg+xml',
+  '.jpg': 'image/jpeg',
   '.json': 'application/json',
 };
 export function publicFile(url) {
-  const path = url === '/' ? 'index.html' : url.slice(1);
+  if (/^\/src\/world(?:-mobile)?\.jpg$/.test(url)) return null;
+  const staged = /^\/shots\/(world(?:-mobile)?\.jpg)$/.exec(url);
+  const path = staged ? 'src/' + staged[1] : url === '/' ? 'index.html' : url.slice(1);
   if (
     !/^[a-zA-Z0-9._/-]+$/.test(path) ||
     path.split('/').some((part) => !part || part.startsWith('.')) ||
