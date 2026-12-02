@@ -46,3 +46,11 @@ The local index credits the three seed slots to Loopfunder and uses unknown for 
 Enable GitHub Actions Pages on a public repository, allow fork pull request checks with read-only permissions, and require the trusted desk check and review on protected files. Block force pushes and deletion on main. Restrict bypass to the creator and grant the desk app access to its managed branches. The desk should recheck the exact candidate against the current base when merging.
 
 Code is Apache-2.0. Survey and linkage content is CC BY 4.0. Retain the listed contributor credit when reusing a linkage. [Code licence](LICENSE) · [Content licence](LICENSE-ORBITS) · [Notice](NOTICE)
+
+## Follow a survey
+
+Select a point on the sky chart or choose its name from the pointing list. The anchors show right ascension and declination from the published survey brief. Fitted orbits appear separately in the heliocentric atlas. A free pointing opens its picture, tier, estimated time and direct reservation link. While a fit is being checked, its marker and the activity list display its state. The accepted trajectory and its credit come from the published orbit index.
+
+Use **Replay the build** or open `?replay=1#atlas` to scrub through placements and removals. A historical pointing can appear on the sky sheet even when its old orbital solution is unavailable. If history cannot load, the player uses the published solutions in deterministic order. Reduced motion starts the player paused and disables visitor sharing until selected. The visitor control shows other viewers at their survey coordinates when the optional desk service is available.
+
+For a local Pages-layout preview, run `node tools/registry/build-orbits-index.mjs` in a Git checkout, then `node tools/preview-survey.mjs`. With existing Playwright, Chromium and ffmpeg, run `node tools/make-replay.mjs` for `shots/replay.webm` and `shots/replay.jpg`. Pass `--out src` to refresh the copies served with the viewer. The capture uses the public desk timeline and published catalogue data. Both the recorder and the optional headless test, `node tools/verify-live-survey.mjs`, accept `--playwright /path/to/index.mjs --browser /path/to/chromium`.

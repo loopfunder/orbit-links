@@ -75,10 +75,10 @@ test('a nested mount keeps navigation and downloads working during a slow deep-l
 
   const nodes = new Map();
   const element = () => ({
-    textContent: '', children: [], style: { setProperty() {} }, classList: { toggle() {} },
+    textContent: '', children: [], dataset: {}, style: { setProperty() {} }, classList: { toggle() {} },
     append(...children) { this.children.push(...children); },
     replaceChildren(...children) { this.children = children; },
-    setAttribute() {}, removeAttribute() {}, scrollIntoView() {}, focus() {},
+    setAttribute(key, value) { this[key] = value; }, getAttribute(key) { return this[key]; }, removeAttribute() {}, scrollIntoView() {}, focus() {},
     getBoundingClientRect: () => ({ width: 0, height: 0 }),
   });
   const get = (id) => {
@@ -89,14 +89,17 @@ test('a nested mount keeps navigation and downloads working during a slow deep-l
   let beginSlowField, failSlowField;
   const requested = new Promise((resolve) => { beginSlowField = resolve; });
   const slowResponse = new Promise((_, reject) => { failSlowField = reject; });
+  const media = () => ({ matches: true, addEventListener() {} });
   const globals = {
+    Option: class { constructor(text,value){ this.text=text; this.value=value; } },
+    matchMedia: media,
     location: page,
     window: {
-      scrollTo() {}, matchMedia: () => ({ matches: true }),
+      scrollTo() {}, matchMedia: media,
       addEventListener: (event, fn) => callbacks.set(event, fn),
     },
     document: {
-      getElementById: get, createElement: element, querySelectorAll: () => [], addEventListener() {},
+      hidden: true, getElementById: get, createElement: element, querySelectorAll: () => [], addEventListener() {},
     },
     ResizeObserver: class { observe() {} },
     fetch: async (url) => {
@@ -126,7 +129,7 @@ test('a nested mount keeps navigation and downloads working during a slow deep-l
 
   const first = index.orbits.find((item) => item.id === 'o001');
   assert.equal(get('detail').hidden, false);
-  assert.equal(get('error').hidden, true);
+  assert.equal(get('error').hidden, true, get('error').textContent);
   assert.equal(get('piece-title').textContent, first.title);
   assert.equal(JSON.parse(load(get('download').href)).id, first.id);
   assert.equal(JSON.parse(load(get('field-file').href)).name, first.field);

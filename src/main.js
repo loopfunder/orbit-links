@@ -3,7 +3,9 @@ import { surveys } from './appearance.js';
 import { drawMap, drawPlate } from './charts.js';
 
 const $ = (id) => document.getElementById(id);
-const desk = 'https://loopfunder.com/help-build/orbit-links';
+import { claimUrl } from './activity.js';
+import { watchSurvey } from './survey.js';
+let liveSurvey, replayShowing = false, resumeMapMotion = false;
 const cache = new Map(),
   levels = { starter: 1, standard: 2, showcase: 3 };
 const state = {
@@ -119,7 +121,7 @@ function slots() {
       body.append(
         tag(
           'p',
-          p.id + ' / ' + p.tier + ' · ' + p.effort.minutes + ' min · ' + p.effort.model,
+          p.id + ' / ' + p.tier + ' · ' + p.effort.minutes + ' min · ' + p.effort.model + ' effort',
           'slot-meta'
         ),
         tag('h3', p.title),
@@ -130,7 +132,7 @@ function slots() {
       needs.append(...p.needs.map((need) => tag('li', need)));
       details.append(tag('summary', 'Slot requirements'), needs, tag('p', p.effort.why));
       body.append(details);
-      const a = link('Add this piece with your own agent ↗', desk);
+      const a = link('Claim this survey slot ↗', claimUrl(p.id));
       row.append(photo(p.preview, 'Expected sky track at ' + p.title), body, a);
       return row;
     })
@@ -319,6 +321,7 @@ async function route() {
       $('landing').hidden = true;
       $('detail').hidden = false;
       detail(o, field);
+      liveSurvey?.focus(o.id);
       document.title = o.title + ' • Orbit Links';
       window.scrollTo(0, 0);
       $('piece-title').focus({ preventScroll: true });
@@ -330,7 +333,7 @@ async function route() {
   document.title = 'Orbit Links • The orbital atlas';
   map();
   if (fieldError) showError(fieldError);
-  else if (['atlas', 'catalogue', 'open-slots', 'main'].includes(hash)) $(hash).scrollIntoView();
+  else if (['atlas', 'catalogue', 'open-slots', 'main', 'survey-work'].includes(hash)) $(hash).scrollIntoView();
   else if (hash)
     showError(new Error('This orbit is unavailable. Browse the linked orbits in the catalogue.'));
 }
@@ -380,14 +383,55 @@ $('orbit-map').onclick = (e) => {
   }
   if (hit) location.hash = hit;
 };
+async function initialIndex() {
+  while (true) {
+    try {
+      const index = await data('./orbits/index.json');
+      if (!Array.isArray(index.orbits) || !Array.isArray(index.open)) throw Error('Incomplete survey catalogue');
+      return index;
+    } catch {
+      showError(new Error('The published survey could not load. Retrying in 15 seconds.'));
+      await new Promise(resolve => setTimeout(resolve, 15000));
+      while (document.hidden) await new Promise(resolve => document.addEventListener('visibilitychange',resolve,{once:true}));
+    }
+  }
+}
 async function start() {
-  state.index = await data('./orbits/index.json');
+  state.index = await initialIndex();
   const f = state.index.orbits[0]?.field ?? state.index.open[0]?.field;
-  if (f) state.mapField = await fieldFor(f);
-  landing();
+  if (f) state.mapField = await fieldFor(f).catch(() => null);
+  liveSurvey = watchSurvey(state.index, (index,replay,arrivals) => {
+    if (replay !== replayShowing) {
+      if (replay) {
+        resumeMapMotion = state.mapRunning;
+        mapPlayback(false);
+        stop();
+      } else if (resumeMapMotion && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        mapPlayback(true);
+      }
+      replayShowing = replay;
+      $('map-play').hidden = replay;
+    }
+    const prior=state.index, old=state.orbit;
+    state.index=index;
+    landing();
+    $('open-slots').hidden=replay;
+    for(const id of arrivals) {
+      document.querySelector('#cards a[href="#'+id+'"]')?.classList.add('arrived');
+      document.querySelector('#map-key a[href="#'+id+'"]')?.classList.add('arrived');
+    }
+    if ((old && !index.orbits.some(o=>o.id===old.id)) ||
+        (location.hash && !prior.orbits.some(o=>'#'+o.id===location.hash) && index.orbits.some(o=>'#'+o.id===location.hash))) {
+      void route().catch(showError);
+    } else map();
+  });
   window.addEventListener('hashchange', () => route().catch(showError));
   await route();
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) mapPlayback(true);
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  reduced.addEventListener('change', event => {
+    if (event.matches) { stop(); mapPlayback(false); resumeMapMotion = false; }
+  });
+  if (!reduced.matches && !liveSurvey.replay) mapPlayback(true);
   new ResizeObserver(() => {
     map();
     if (state.orbit) showNight();

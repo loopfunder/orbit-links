@@ -40,6 +40,8 @@ jobs:
           mkdir _site/shots
           mv _site/src/world.jpg _site/shots/world.jpg
           mv _site/src/world-mobile.jpg _site/shots/world-mobile.jpg
+          cp _site/src/replay.webm _site/shots/replay.webm
+          cp _site/src/replay.jpg _site/shots/replay.jpg
 
       - uses: actions/upload-pages-artifact@v3
         if: ${{ !github.event.repository.private }}

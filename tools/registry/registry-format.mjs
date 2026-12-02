@@ -14,6 +14,7 @@ export const authorFrom = (record) =>
 export function buildIndex(items, entries) {
   const orbits = [],
     open = [],
+    briefs = [],
     prior = [],
     fields = new Map();
   const { seedIds } = JSON.parse(readFileSync(join(ROOT, 'desk/kit.json')));
@@ -21,6 +22,9 @@ export function buildIndex(items, entries) {
     const id = item.item_id,
       entry = entries.get(id),
       detail = item.detail;
+    const {summary, tier, effort, preview, needs} = detail;
+    briefs.push({id, title:item.title, field:item.spec.field, anchor:item.spec.anchor,
+      summary, tier, effort, preview, needs, reservable:!seedIds.includes(id)});
     if (!entry) {
       if (seedIds.includes(id)) continue;
       open.push({
@@ -44,7 +48,7 @@ export function buildIndex(items, entries) {
       preview: 'thumbs/' + id + '.svg',
     });
   }
-  return { version: 1, orbits, open };
+  return { version: 1, orbits, open, briefs };
 }
 
 export function main() {

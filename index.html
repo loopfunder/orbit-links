@@ -58,12 +58,37 @@
                 ><button id="map-play" aria-pressed="false">Play orbit motion</button>
               </div>
               <div class="map-key" id="map-key"></div>
+              <div class="history-controls">
+                <a id="replay" href="?replay=1#atlas">Replay the build</a>
+                <div id="replay-panel" hidden>
+                  <p id="replay-event"></p><p id="history-note"></p>
+                  <label>Replay position <input id="scrubber" type="range" min="0" max="0" value="0"></label>
+                  <div><button id="history-play">Play</button>
+                    <label>Speed <select id="speed"><option value="1">1×</option><option value="4">4×</option><option value="16">16×</option></select></label>
+                    <button id="back-live">Return to live</button></div>
+                </div>
+              </div>
             </figure>
           </div>
         </section>
         <div class="survey-line">
           <div class="wrap metrics" id="counts" aria-live="polite">Loading survey inventory…</div>
         </div>
+        <section id="survey-work" class="wrap section">
+          <div class="section-head"><h2>Survey pointings</h2><label>Field <select id="pointing-field"></select></label></div>
+          <div class="survey-grid">
+            <div>
+              <div class="point-chart"><div id="pointings" role="group" aria-label="Survey pointings by right ascension and declination"></div><div id="pointing-visitors" aria-hidden="true"></div></div>
+              <p class="axis-note">Right ascension increases left. Declination increases up.</p>
+              <label class="pointing-key">Pointing <select id="pointing-select"></select></label>
+              <button id="visitor-toggle" type="button" aria-pressed="false">Show visitors</button> <span id="visitor-count"></span>
+            </div>
+            <article class="pointing-info"><h3 id="pointing-title" tabindex="-1"></h3><div id="pointing-body"></div></article>
+          </div>
+          <p><a href="./src/replay.webm">Watch the recorded orbit atlas build</a></p>
+          <section id="live-panel"><h3>Happening now</h3><ul id="happening"></ul></section>
+          <p id="announcer" aria-live="polite" class="sr-only"></p>
+        </section>
         <section id="catalogue" class="wrap section">
           <div class="section-head">
             <div>
