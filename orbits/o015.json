@@ -1,0 +1,23 @@
+{
+  "id": "o015",
+  "field": "ecliptic-north-02",
+  "title": "Steep Northern Climber",
+  "epoch_mjd": 61000,
+  "detections": [
+    "d0033",
+    "d0140",
+    "d0195",
+    "d0540",
+    "d0869",
+    "d1106",
+    "d1148"
+  ],
+  "elements": {
+    "a_au": 3.59890054,
+    "e": 0.18397179,
+    "i_deg": 19.31091361,
+    "Omega_deg": 31.96195874,
+    "omega_deg": 30.57937178,
+    "M0_deg": 18.48536274
+  }
+}
