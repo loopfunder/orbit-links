@@ -91,6 +91,23 @@ export class Survey {
   }
 }
 
+// Desk ticket numbers from the public board read; null when the read is missing or malformed.
+export function boardCounters(board) {
+  if (board?.project?.slug !== undefined && board.project.slug !== project) return null;
+  const {open, merged} = board?.counters ?? {};
+  if (!Array.isArray(board?.items) || board.truncated || ![open, merged].every(n => Number.isInteger(n) && n >= 0)) return null;
+  return {open, merged, tickets: board.items.length, ids: new Set(board.items.map(item => item?.item_id))};
+}
+
+// One honest count: founding orbits are published orbits that are not desk tickets; the contributors'
+// number and the open/ticket numbers come only from the desk. Without the desk, no open or ticket numbers.
+export function countLine(orbits, desk) {
+  const founding = orbits.filter(o => desk ? !desk.ids.has(o.id) : Number(o.id.slice(1)) <= 3).length;
+  if (!desk) return {built: orbits.length, detail: founding + ' founding'};
+  return {built: founding + desk.merged, detail: founding + ' founding, ' + desk.merged + ' by contributors',
+    open: desk.open, tickets: desk.tickets};
+}
+
 export function isOrbitId(id) {
   return typeof id === 'string' && /^o[0-9]{3}$/.test(id);
 }

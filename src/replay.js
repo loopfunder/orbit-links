@@ -1,32 +1,28 @@
 import { handle, project, readDesk, isOrbitId } from './activity.js';
 
 export function makeReplay(built, history) {
-  const steps = [], current = new Set(), former = new Set();
+  const steps = [], current = new Set();
   for (const r of history?.items ?? []) {
     if (!isOrbitId(r?.item_id) || !Number.isFinite(Date.parse(r.accepted_at))) continue;
-    const removed = Number.isFinite(Date.parse(r.removed_at));
-    const step = {id:r.item_id, title:r.title, handle:handle(r.handle), date:r.accepted_at, historical:removed};
-    steps.push(step);
-    if (removed) {
-      former.add(step.id);
-      steps.push({...step, date:r.removed_at, removal:step});
-    } else current.add(step.id);
+    // A removed occupant never appears in the public replay; a refill arrives as a normal placement.
+    if (r.removed_at) continue;
+    steps.push({id:r.item_id, title:r.title, handle:handle(r.handle), date:r.accepted_at});
+    current.add(r.item_id);
   }
   for (const [id, {entry}] of built) {
     if (!current.has(id)) steps.push({id, title:entry.title, handle:entry.author});
   }
-  const order = s => s.date ? Date.parse(s.date) : former.has(s.id) ? Infinity : -Infinity;
+  const order = s => s.date ? Date.parse(s.date) : -Infinity;
   steps.sort((a,b) => order(a)-order(b) || a.id.localeCompare(b.id));
   return {
     length:steps.length, duration:Math.min(40000,250*steps.length),
     frame(position) {
       const active = new Map();
       for (const s of steps.slice(0,position)) {
-        if (!s.removal) active.set(s.id,s);
-        else if (active.get(s.id) === s.removal) active.delete(s.id);
+        active.set(s.id,s);
       }
       const end = position === steps.length;
-      const models = end ? built : new Map([...built].filter(([id]) => active.has(id) && !active.get(id).historical));
+      const models = end ? built : new Map([...built].filter(([id]) => active.has(id)));
       const outlines = end ? new Map() : new Map([...active].filter(([id]) => !models.has(id)));
       return {models, outlines, step:steps[position-1], count:models.size+outlines.size, end};
     }
@@ -46,7 +42,7 @@ export function replayControls({survey, draw, mode, reduced}) {
     position = next;
     const frame = plan.frame(next), s = frame.step;
     const date = s?.date ? new Date(s.date).toISOString().slice(0,10)+' UTC' : next ? 'Date unrecorded' : 'Before the first placement';
-    const label = s ? s.id.toUpperCase()+' · '+(s.removal ? 'Removed' : s.handle ? 'Placed by '+s.handle : 'Placed') : 'Empty survey';
+    const label = s ? s.id.toUpperCase()+' · '+(s.handle ? 'Placed by '+s.handle : 'Placed') : 'Empty survey';
     const report = [date,frame.count+' linked',label].join(' · ');
     el('replay-event').textContent = report;
     scrub.value = String(next);

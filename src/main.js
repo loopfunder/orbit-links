@@ -3,7 +3,7 @@ import { surveys } from './appearance.js';
 import { drawMap, drawPlate } from './charts.js';
 
 const $ = (id) => document.getElementById(id);
-import { claimUrl } from './activity.js';
+import { claimUrl, countLine } from './activity.js';
 import { watchSurvey } from './survey.js';
 let liveSurvey, replayShowing = false, resumeMapMotion = false;
 const cache = new Map(),
@@ -73,11 +73,13 @@ function landing() {
     cell.append(tag('strong', String(value).padStart(2, '0')), label);
     return cell;
   };
-  $('counts').replaceChildren(
-    count(orbits.length, 'linked orbits'),
-    count(new Set([...orbits, ...open].map((o) => o.field)).size, 'survey fields'),
-    count(open.length, 'open slots')
-  );
+  const line = countLine(orbits, state.index.desk);
+  const cells = [state.index.replay ? count(orbits.length, 'linked orbits in the replay')
+    : count(line.built, (line.built === 1 ? 'linked orbit: ' : 'linked orbits: ') + line.detail)];
+  if (!state.index.replay && line.tickets !== undefined)
+    cells.push(count(line.open, 'open of ' + line.tickets + ' survey slots'));
+  cells.push(count(new Set([...orbits, ...open].map((o) => o.field)).size, 'survey fields'));
+  $('counts').replaceChildren(...cells);
   $('catalogue-count').textContent = orbits.length + ' ' + (orbits.length === 1 ? 'ENTRY' : 'ENTRIES');
   $('cards').replaceChildren(
     ...linked.map((o) => {

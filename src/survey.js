@@ -1,4 +1,4 @@
-import {Survey, claimUrl, handle, publication, readDesk, relative, statusLabel, watcher} from './activity.js';
+import {Survey, boardCounters, claimUrl, handle, publication, readDesk, relative, statusLabel, watcher} from './activity.js';
 import {presence} from './presence.js';
 import {replayControls} from './replay.js';
 import {surveys} from './appearance.js';
@@ -138,10 +138,10 @@ export function watchSurvey(initial, showAtlas) {
   function render() {
     const models=frame?.models ?? survey.built;
     const open=frame ? [] : [...survey.briefs.values()].filter(r=>survey.isOpen(r.id)&&!survey.status(r.id));
-    const atlas={...snapshot,orbits:[...models.values()].map(m=>m.entry),open};
+    const atlas={...snapshot,orbits:[...models.values()].map(m=>m.entry),open,desk:frame?null:survey.desk??null,replay:Boolean(frame)};
     const arrivals=[...survey.arrivals].filter(([,at])=>Date.now()-at<1800).map(([id])=>id);
     if(frame)arrivals.length=0;
-    const key=JSON.stringify([atlas.orbits,open.map(r=>r.id),arrivals,player.active]);
+    const key=JSON.stringify([atlas.orbits,open.map(r=>r.id),arrivals,player.active,atlas.desk&&[atlas.desk.open,atlas.desk.merged,[...atlas.desk.ids]]]);
     if(lastAtlas!==key){lastAtlas=key;showAtlas(atlas,player.active,arrivals);}
     drawPointings();
     if(!player.active)activityList();
@@ -154,7 +154,11 @@ export function watchSurvey(initial, showAtlas) {
     const next=publication(index);snapshot=index;survey.publish(next);render();
     clearTimeout(arrivalTimer);arrivalTimer=setTimeout(render,1850);
   },()=>{});
-  const desk=watcher(signal=>readDesk('activity',survey.cursor,fetch,signal),page=>{survey.activity(page);deskState='ready';render();},()=>{deskState='offline';render();}, {backoff:true});
+  const desk=watcher(async signal=>{
+    const [page,board]=await Promise.allSettled([readDesk('activity',survey.cursor,fetch,signal),readDesk('board','',fetch,signal)]);
+    if(page.status==='rejected')throw page.reason;
+    return {page:page.value,board:board.status==='fulfilled'?board.value:null};
+  },({page,board})=>{survey.activity(page);survey.desk=boardCounters(board);deskState='ready';render();},()=>{survey.desk=null;deskState='offline';render();}, {backoff:true});
   const player=replayControls({survey,reduced,mode:()=>sync(),draw(next){frame=next;render();}});
   function sync(){
     const live=!document.hidden&&!player.active;

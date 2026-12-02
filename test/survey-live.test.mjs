@@ -33,12 +33,33 @@ test('the desk supplies states and the public registry supplies real orbits', as
   assert.equal(claimUrl('o004'),'https://loopfunder.com/help-build/orbit-links?claim=o004');
   assert.equal(claimUrl('../x'),null);
 });
-test('replay distinguishes missing historical trajectories and ends at the published solution',async()=>{
+test('replay leaves removed occupants out, places a refill as a normal arrival and ends at the published solution',async()=>{
   const {makeReplay}=await import('../src/replay.js');
-  const final=new Map([['o001',{entry:{title:'Seed'}}]]);
-  const plan=makeReplay(final,{items:[{item_id:'o004',accepted_at:'2026-12-01',removed_at:'2026-12-02',handle:'~former'}]});
-  assert.equal(plan.frame(0).count,0);assert.equal(plan.frame(2).outlines.has('o004'),true);
-  assert.equal(plan.frame(2).models.has('o004'),false);assert.deepEqual(plan.frame(plan.length).models,final);
+  const final=new Map([['o001',{entry:{title:'Seed'}}],['o004',{entry:{title:'Refill'}}]]);
+  const plan=makeReplay(final,{items:[
+    {item_id:'o004',accepted_at:'2026-12-01',removed_at:'2026-12-02',handle:'~former'},
+    {item_id:'o004',accepted_at:'2026-12-03',removed_at:null,handle:'~refill'}]});
+  assert.equal(plan.length,2);assert.equal(plan.frame(0).count,0);
+  assert.deepEqual([...plan.frame(1).models.keys()],['o001']);assert.equal(plan.frame(1).outlines.size,0);
+  assert.equal(plan.frame(2).step.handle,'~refill');assert.deepEqual(plan.frame(plan.length).models,final);
+  const unpublished=makeReplay(new Map(),{items:[{item_id:'o009',accepted_at:'2026-12-01',removed_at:null,handle:'~new'},
+    {item_id:'o010',accepted_at:'2026-12-02',removed_at:null,handle:'~new'}]});
+  assert.equal(unpublished.frame(1).outlines.has('o009'),true);
+  const source=readFileSync(new URL('../src/replay.js',import.meta.url),'utf8');
+  assert.doesNotMatch(source,/'Removed'/);
+});
+
+test('the count line separates founding and contributors\' orbits and takes open and ticket numbers from the desk',async()=>{
+  const {boardCounters,countLine}=await import('../src/activity.js');
+  const orbits=['o001','o002','o003','o014','o015'].map(id=>({id}));
+  const items=['o014','o015','o016','o017'].map((item_id,i)=>({item_id,state:i<2?'merged':'open'}));
+  const desk=boardCounters({project:{slug:'orbit-links'},items,counters:{open:2,merged:2}});
+  assert.deepEqual(countLine(orbits,desk),{built:5,detail:'3 founding, 2 by contributors',open:2,tickets:4});
+  const ahead=boardCounters({project:{slug:'orbit-links'},items,counters:{open:1,merged:3}});
+  assert.equal(countLine(orbits,ahead).built,6,'a merged ticket counts before its orbit is published');
+  assert.deepEqual(countLine(orbits,null),{built:5,detail:'3 founding'},'no open or ticket numbers without the desk');
+  assert.equal(boardCounters(null),null);assert.equal(boardCounters({items,counters:{open:'2',merged:2}}),null);
+  assert.equal(boardCounters({project:{slug:'other'},items,counters:{open:2,merged:2}}),null);
 });
 
 test('optional presence keeps finite sky coordinates and ignores stale callbacks after leaving',async()=>{
