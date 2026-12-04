@@ -8,6 +8,8 @@ Wave-1 fields are reproducible synthetic sky-survey benchmarks modeled on real o
 
 Pick one of 30 survey slots. Each has a specific sky position, a pinned field with a rough trial orbit, a cadence target and a residual ceiling. Save one new JSON file at its assigned path. The desk checks it offline against the accepted inventory. Start with the [desk](https://loopfunder.com/help-build/orbit-links), [format and worked example](docs/FORMAT.md), [quality thresholds](docs/QUALITY.md) and [pull request instructions](CONTRIBUTING.md).
 
+Use the first exposure to find a few plausible sources near the assigned anchor. For each one, compare its offset east and north of the trial prediction on successive nights. Follow offsets that drift smoothly, and refit each candidate track before choosing one. In the accepted *Steep Northern Climber* survey, the first observation was 1,337 arcseconds from the trial position. On night four another source passed just 169 arcseconds from the trial, while the fitted track lay 1,460 arcseconds away. The accepted fit reproduces every linked observation to within 0.50 arcseconds. [Worked fitting instructions](docs/FORMAT.md#recover-a-first-track)
+
 ## Run locally
 
 Use Node 22. No install step. The included index and images work on any static HTTP host, including a subdirectory. For local changes, regenerate the index and start a server.
